@@ -1,0 +1,26 @@
+services:
+  producer-beta:
+    build: ../producers
+    environment:
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+    command: ["python", "producer_beta.py"]
+
+  producer-gamma:
+    build: ../producers
+    environment:
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+    command: ["python", "producer_gamma.py"]
+
+  consumer-audit:
+    build: ../consumers
+    environment:
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+      QUEUE: q.audit
+    command: ["node", "consumer_audit.js"]
+
+  consumer-metrics:
+    build: ../consumers
+    environment:
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+      QUEUE: q.metrics
+    command: ["node", "consumer_metrics.js"]

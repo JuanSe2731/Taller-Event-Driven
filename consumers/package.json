@@ -1,0 +1,9 @@
+{
+  "name": "rabbitmq-consumers",
+  "version": "1.0.0",
+  "main": "consumer_logger.js",
+  "type": "commonjs",
+  "dependencies": {
+    "amqplib": "^0.10.4"
+  }
+}

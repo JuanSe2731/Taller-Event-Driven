@@ -1,0 +1,13 @@
+services:
+  producer-alpha:
+    build: ../producers
+    environment:
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+    command: ["python", "producer_alpha.py"]
+
+  consumer-logger:
+    build: ../consumers
+    environment:
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+      QUEUE: q.logger
+    command: ["node", "consumer_logger.js"]
